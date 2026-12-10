@@ -107,6 +107,12 @@ h1 {
   gap: 28px 26px;
 }
 .book {
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 5 / 7;
+  margin-inline: auto;
+}
+.book {
   --cover: var(--coral);
   --spine: var(--burgundy);
   --cover-ink: var(--ivory);
@@ -114,11 +120,11 @@ h1 {
   isolation: isolate;
   display: flex;
   min-width: 0;
-  min-height: 320px;
-  padding: 25px 23px 21px 30px;
+  min-height: 350px;
+  padding: 24px 18px 20px 24px;
   overflow: hidden;
   border: 1px solid rgba(120,0,0,.27);
-  border-left: 8px solid var(--spine);
+  border-left: 5px solid var(--spine);
   border-radius: 3px 7px 7px 3px;
   color: var(--cover-ink);
   background: var(--cover);
@@ -157,10 +163,11 @@ h1 {
 }
 .book-title {
   max-width: 18ch;
-  margin: auto 0 28px;
-  font: 500 clamp(1.6rem, 2.55vw, 2.12rem)/1.17 var(--serif);
+  margin: auto 0 24px;
+  font: 500 clamp(1.4rem, 2.2vw, 1.85rem)/1.17 var(--serif);
   letter-spacing: -.025em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .book-label {
   display: block;
@@ -223,8 +230,8 @@ footer {
 @media (max-width: 800px) {
   main { width: min(700px, calc(100% - 44px)); }
   .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-  .book { min-height: 300px; }
-  .book-title { font-size: clamp(1.5rem, 4vw, 2rem); }
+  .book { min-height: 340px; }
+  .book-title { font-size: clamp(1.4rem, 3vw, 1.8rem); }
 }
 @media (max-width: 520px) {
   main { width: calc(100% - 36px); padding-top: 40px; padding-bottom: 44px; }
@@ -234,8 +241,8 @@ footer {
   .intro { margin-top: 12px; font-size: .98rem; }
   .collection { margin-top: 20px; }
   .shelf-grid { grid-template-columns: 1fr; gap: 18px; }
-  .book { min-height: 270px; padding: 22px 21px 20px 27px; }
-  .book-title { font-size: 1.9rem; }
+  .book { min-height: 330px; padding: 22px 18px 20px 23px; }
+  .book-title { font-size: 1.65rem; }
   .shelf { margin: -10px -7px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -254,21 +261,21 @@ footer {
   </header>
   <section class="collection" aria-label="Course reviewer books">
     <div class="shelf-grid">
-      <a class="book crimson" href="cs0027.html" aria-label="CS0027: CS Project Management, coming soon">
+      <a class="book crimson" href="CS0027/cs0027.html" aria-label="CS0027: CS Project Management, coming soon">
   <div class="book-inner">
     <p class="book-code">CS0027</p>
     <h2 class="book-title">CS Project Management</h2>
     <p class="book-label">COMING SOON</p>
   </div>
 </a>
-      <a class="book rose" href="ged0059.html" aria-label="GED0059: Mathematical Methods, coming soon">
+      <a class="book rose" href="GED0059/ged0059.html" aria-label="GED0059: Mathematical Methods, coming soon">
   <div class="book-inner">
     <p class="book-code">GED0059</p>
     <h2 class="book-title">Mathematical Methods</h2>
     <p class="book-label">COMING SOON</p>
   </div>
 </a>
-      <a class="book deep" href="cs0035.html" aria-label="CS0035: Programming Languages, coming soon">
+      <a class="book deep" href="CS0035/cs0035.html" aria-label="CS0035: Programming Languages, coming soon">
   <div class="book-inner">
     <p class="book-code">CS0035</p>
     <h2 class="book-title">Programming Languages</h2>
@@ -276,21 +283,21 @@ footer {
   </div>
 </a>
       <div class="shelf" aria-hidden="true"></div>
-      <a class="book blush" href="cs0057.html" aria-label="CS0057: Image Processing, coming soon">
+      <a class="book blush" href="CS0057/cs0057.html" aria-label="CS0057: Image Processing, coming soon">
   <div class="book-inner">
     <p class="book-code">CS0057</p>
     <h2 class="book-title">Image Processing</h2>
     <p class="book-label">COMING SOON</p>
   </div>
 </a>
-      <a class="book berry" href="ged0019.html" aria-label="GED0019: Understanding the Self, coming soon">
+      <a class="book berry" href="GED0019/ged0019.html" aria-label="GED0019: Understanding the Self, coming soon">
   <div class="book-inner">
     <p class="book-code">GED0019</p>
     <h2 class="book-title">Understanding the Self</h2>
     <p class="book-label">COMING SOON</p>
   </div>
 </a>
-      <a class="book crimson" href="cs0032.html" aria-label="CS0032: Software Engineering 2, coming soon">
+      <a class="book crimson" href="CS0032/cs0032.html" aria-label="CS0032: Software Engineering 2, coming soon">
   <div class="book-inner">
     <p class="book-code">CS0032</p>
     <h2 class="book-title">Software Engineering 2</h2>

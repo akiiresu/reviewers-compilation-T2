@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff8f5">
-<title>CS0035: Programming Languages Coming Soon</title>
+<title>CS0057: Image Processing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,9 +94,17 @@ h1 {
 .collection { margin-top: clamp(24px, 3.5vw, 40px); }
 .shelf-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: 28px 26px;
+  gap: 28px 34px;
+  max-width: 680px;
+  margin-inline: auto;
+}
+.book {
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 5 / 7;
+  margin-inline: auto;
 }
 .book {
   --cover: var(--coral);
@@ -106,11 +114,11 @@ h1 {
   isolation: isolate;
   display: flex;
   min-width: 0;
-  min-height: 320px;
-  padding: 25px 23px 21px 30px;
+  min-height: 350px;
+  padding: 24px 18px 20px 24px;
   overflow: hidden;
   border: 1px solid rgba(120,0,0,.27);
-  border-left: 8px solid var(--spine);
+  border-left: 5px solid var(--spine);
   border-radius: 3px 7px 7px 3px;
   color: var(--cover-ink);
   background: var(--cover);
@@ -149,10 +157,11 @@ h1 {
 }
 .book-title {
   max-width: 18ch;
-  margin: auto 0 28px;
-  font: 500 clamp(1.6rem, 2.55vw, 2.12rem)/1.17 var(--serif);
+  margin: auto 0 24px;
+  font: 500 clamp(1.4rem, 2.2vw, 1.85rem)/1.17 var(--serif);
   letter-spacing: -.025em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .book-label {
   display: block;
@@ -215,8 +224,8 @@ footer {
 @media (max-width: 800px) {
   main { width: min(700px, calc(100% - 44px)); }
   .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-  .book { min-height: 300px; }
-  .book-title { font-size: clamp(1.5rem, 4vw, 2rem); }
+  .book { min-height: 340px; }
+  .book-title { font-size: clamp(1.4rem, 3vw, 1.8rem); }
 }
 @media (max-width: 520px) {
   main { width: calc(100% - 36px); padding-top: 40px; padding-bottom: 44px; }
@@ -225,8 +234,8 @@ footer {
   .intro { margin-top: 12px; font-size: .98rem; }
   .collection { margin-top: 20px; }
   .shelf-grid { grid-template-columns: 1fr; gap: 18px; }
-  .book { min-height: 270px; padding: 22px 21px 20px 27px; }
-  .book-title { font-size: 1.9rem; }
+  .book { min-height: 330px; padding: 22px 18px 20px 23px; }
+  .book-title { font-size: 1.65rem; }
   .shelf { margin: -10px -7px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -236,23 +245,23 @@ footer {
 </head>
 <body>
 <main>
-    <a class="back-link" href="index.html">← Back to Reviewers</a>
+    <a class="back-link" href="../index.html">&larr; Back to Reviewers</a>
   <header>
     <p class="eyebrow">3Y2T COMPILATION OF REVIEWERS</p>
-    <h1>CS0035: Programming Languages Coming Soon</h1>
+    <h1>CS0057: Image Processing</h1>
   </header>
-  <section class="collection" aria-label="Programming Languages reviewer books">
+  <section class="collection" aria-label="Image Processing reviewer books">
     <div class="shelf-grid">
-      <article class="book rose" aria-label="CS0035: Concept Focused, coming soon">
+      <article class="book deep" aria-label="CS0057: Concept Focused, coming soon">
   <div class="book-inner">
-    <p class="book-code">CS0035</p>
+    <p class="book-code">CS0057</p>
     <h2 class="book-title">Concept Focused</h2>
     <p class="book-label">COMING SOON</p>
   </div>
 </article>
-      <article class="book crimson" aria-label="CS0035: Formatives, coming soon">
+      <article class="book blush" aria-label="CS0057: Formatives, coming soon">
   <div class="book-inner">
-    <p class="book-code">CS0035</p>
+    <p class="book-code">CS0057</p>
     <h2 class="book-title">Formatives</h2>
     <p class="book-label">COMING SOON</p>
   </div>
