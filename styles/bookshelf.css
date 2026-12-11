@@ -8,8 +8,8 @@
  *   .book-inner contains .book-code, .book-title, and .book-label.
  *   .shelf is the plank placed after a row of books inside .shelf-grid.
  *   .collection groups one or more shelf grids; .back-link returns to a parent.
- * Mobile grids adapt automatically, so new pages only need these classes and
- * this stylesheet link. Shared visual changes belong here, not in page styles.
+ * The columns-N class remains authoritative on mobile. New pages need only the
+ * matching grid class and this stylesheet link; shared changes belong here.
  */
 
 :root {
@@ -324,38 +324,68 @@ footer {
 }
 
 @media (max-width: 640px) {
-  main { width: calc(100% - 36px); padding-top: 40px; padding-bottom: 44px; }
+  main { width: calc(100% - 24px); padding-top: 40px; padding-bottom: 44px; }
   .header-topline { margin-bottom: 18px; }
   .eyebrow { margin-bottom: 14px; font-size: .7rem; }
   .header-topline .eyebrow { margin-bottom: 0; }
   h1 { font-size: clamp(2.15rem, 9vw, 3.1rem); }
   .intro { margin-top: 12px; font-size: .98rem; }
   .collection { margin-top: 20px; }
-  .shelf-grid,
-  .shelf-grid.columns-2,
-  .shelf-grid.columns-3,
-  .shelf-grid.columns-4,
-  .shelf-grid.columns-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .book { min-height: 260px; padding: 17px 13px 15px 17px; }
-  .book-code { margin-bottom: 14px; font-size: .66rem; }
-  .book-title { margin-bottom: 12px; font-size: clamp(1rem, 3.6vw, 1.3rem); }
-  .book-divider { margin-bottom: 8px; }
-  .book-label { padding-top: 9px; font-size: .58rem; line-height: 1.3; letter-spacing: .08em; }
-  .shelf { margin: -12px -8px 0; }
+  .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 8px; }
+  .shelf-grid.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf-grid.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shelf-grid.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelf-grid.columns-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .book {
+    min-height: clamp(126px, 23vw, 150px);
+    padding: 10px 6px 9px 9px;
+  }
+  .book-code {
+    margin-bottom: 7px;
+    font-size: clamp(.48rem, 1.35vw, .6rem);
+    letter-spacing: .07em;
+  }
+  .book-title {
+    margin-bottom: 7px;
+    font-size: clamp(.56rem, 1.75vw, .76rem);
+    line-height: 1.14;
+    letter-spacing: -.015em;
+  }
+  .book-divider { margin-bottom: 6px; }
+  .book-label {
+    padding-top: 6px;
+    font-size: clamp(.48rem, 1.2vw, .55rem);
+    line-height: 1.18;
+    letter-spacing: .035em;
+  }
+  .shelf { height: 10px; margin: -9px -5px 0; }
 }
 
 @media (max-width: 480px) {
-  .shelf-grid,
-  .shelf-grid.columns-2,
-  .shelf-grid.columns-3,
-  .shelf-grid.columns-4,
-  .shelf-grid.columns-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .book { min-height: 230px; padding: 14px 10px 13px 14px; }
-  .book-code { margin-bottom: 10px; font-size: .61rem; letter-spacing: .1em; }
-  .book-title { margin-bottom: 10px; font-size: clamp(.95rem, 4.5vw, 1.1rem); }
-  .book-divider { margin-bottom: 7px; }
-  .book-label { padding-top: 8px; font-size: .58rem; letter-spacing: .06em; }
-  .shelf { margin: -10px -6px 0; }
+  main { width: calc(100% - 16px); padding-top: 32px; padding-bottom: 36px; }
+  .shelf-grid { gap: 14px 4px; }
+  .book {
+    min-height: clamp(120px, 30vw, 144px);
+    padding: 7px 4px 7px 7px;
+  }
+  .book-code {
+    margin-bottom: 6px;
+    font-size: clamp(.45rem, 1.5vw, .53rem);
+    letter-spacing: .045em;
+  }
+  .book-title {
+    margin-bottom: 6px;
+    font-size: clamp(.5rem, 1.75vw, .63rem);
+    line-height: 1.12;
+  }
+  .book-divider { margin-bottom: 5px; }
+  .book-label {
+    padding-top: 5px;
+    font-size: clamp(.48rem, 1.25vw, .55rem);
+    line-height: 1.15;
+    letter-spacing: .025em;
+  }
+  .shelf { height: 9px; margin: -8px -2px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
