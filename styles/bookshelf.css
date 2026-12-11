@@ -5,7 +5,8 @@
  * Page markup conventions:
  *   .shelf-grid.columns-2 through .columns-5 selects the desktop column count.
  *   .book (+ rose | blush | berry | deep | crimson) is a book cover.
- *   .book-inner contains .book-code, .book-title, and .book-label.
+ *   .book-inner contains .book-code and .book-body; the body groups the title,
+ *   divider, and status label. .book-label remains a status-label alias.
  *   .shelf is the plank placed after a row of books inside .shelf-grid.
  *   .collection groups one or more shelf grids; .back-link returns to a parent.
  * The columns-N class remains authoritative on mobile. New pages need only the
@@ -186,6 +187,7 @@ h1 {
   min-height: 350px;
   aspect-ratio: 5 / 7;
   flex-direction: column;
+  justify-content: space-between;
   margin-inline: auto;
   padding: 24px 18px 20px 24px;
   overflow: hidden;
@@ -229,6 +231,13 @@ h1 {
   flex-direction: column;
 }
 
+.book-body {
+  display: flex;
+  min-width: 0;
+  margin-top: auto;
+  flex-direction: column;
+}
+
 .book-code {
   margin: 0 0 30px;
   color: currentColor;
@@ -241,20 +250,21 @@ h1 {
 .book-title {
   max-width: 100%;
   min-width: 0;
-  margin: auto 0 18px;
+  margin: 0 0 16px;
   font: 500 clamp(1.05rem, 1.7vw, 1.5rem)/1.2 var(--serif);
   letter-spacing: -.025em;
   text-wrap: balance;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-  hyphens: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 .book-divider {
   width: 100%;
   height: 0;
   flex: 0 0 auto;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   border: 0;
   border-top: 1px solid currentColor;
 }
@@ -264,8 +274,7 @@ h1 {
   display: block;
   min-width: 0;
   margin: 0;
-  padding-top: 13px;
-  border-top: 1px solid currentColor;
+  padding-top: 0;
   color: currentColor;
   font: 700 .65rem/1.4 var(--sans);
   letter-spacing: .12em;
@@ -338,6 +347,11 @@ footer {
   .shelf-grid.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shelf-grid.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .shelf-grid.columns-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shelf-grid.columns-5 > .book {
+    border-left-width: 3px;
+    padding-right: 3px;
+    padding-left: 4px;
+  }
   .book {
     min-height: clamp(126px, 23vw, 150px);
     padding: 10px 6px 9px 9px;
@@ -353,6 +367,11 @@ footer {
     line-height: 1.14;
     letter-spacing: -.015em;
   }
+  .shelf-grid.columns-5 .book-title {
+    font-size: clamp(.5rem, 1.5vw, .62rem);
+    line-height: 1.12;
+    letter-spacing: -.025em;
+  }
   .book-divider { margin-bottom: 6px; }
   .book-label,
   .book-status {
@@ -367,6 +386,12 @@ footer {
 @media (max-width: 480px) {
   main { width: calc(100% - 16px); padding-top: 32px; padding-bottom: 36px; }
   .shelf-grid { gap: 14px 4px; }
+  .shelf-grid.columns-5 { column-gap: 2px; }
+  .shelf-grid.columns-5 > .book {
+    border-left-width: 3px;
+    padding-right: 1px;
+    padding-left: 3px;
+  }
   .book {
     min-height: clamp(112px, 27vw, 130px);
     aspect-ratio: 6 / 7;
@@ -381,6 +406,10 @@ footer {
     margin: 6px 0;
     font-size: clamp(.5rem, 1.75vw, .63rem);
     line-height: 1.12;
+  }
+  .shelf-grid.columns-5 .book-title {
+    font-size: clamp(.42rem, 1.4vw, .58rem);
+    line-height: 1.1;
   }
   .book-divider { margin-bottom: 5px; }
   .book-label,
